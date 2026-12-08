@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 Param([string]$Path = '.')
 
 function Get-GithubUpdate {
@@ -78,30 +78,32 @@ if ($result) {
     Show-UpdateResult `
         -Label 'Visual Pinball X' `
         -Result $result -ExtractPath $destination `
-        -AssetFilter { $_ -like '*/VPinballX_BGFX-*-windows-x64-Release.zip'}
+        -AssetFilter { $_ -like '*/VPinballX_BGFX-*-windows-standalone-x64-Release.zip'}
 }
+
+# As of 2026-12-08, VPX standalone no longer needs a separate VPinMAME or dmd-extensions download.
 
 ### Visual PinMAME
 
-$vpinmame_path = Join-Path -Path $Path -ChildPath 'VPinMAME'
-New-Item -Path $vpinmame_path -ItemType Directory -ErrorAction SilentlyContinue | Out-Null
-New-Item -Path (Join-Path -Path $vpinmame_path -ChildPath 'roms') -ItemType Directory -ErrorAction SilentlyContinue | Out-Null
-$vpinmame_path = Resolve-Path -LiteralPath $vpinmame_path
+# $vpinmame_path = Join-Path -Path $Path -ChildPath 'VPinMAME'
+# New-Item -Path $vpinmame_path -ItemType Directory -ErrorAction SilentlyContinue | Out-Null
+# New-Item -Path (Join-Path -Path $vpinmame_path -ChildPath 'roms') -ItemType Directory -ErrorAction SilentlyContinue | Out-Null
+# $vpinmame_path = Resolve-Path -LiteralPath $vpinmame_path
 
-$result = Get-GithubUpdate -Path (Join-Path -Path $vpinmame_path -ChildPath 'VPinMAME64.dll') -Repo 'vpinball/pinmame'
-if ($result) {
-    Show-UpdateResult `
-        -Label 'Visual PinMAME' `
-        -Result $result -ExtractPath $vpinmame_path `
-        -AssetFilter { $_ -like '*/VPinMAME-sc-*-win-x64.zip' }
-}
+# $result = Get-GithubUpdate -Path (Join-Path -Path $vpinmame_path -ChildPath 'VPinMAME64.dll') -Repo 'vpinball/pinmame'
+# if ($result) {
+#     Show-UpdateResult `
+#         -Label 'Visual PinMAME' `
+#         -Result $result -ExtractPath $vpinmame_path `
+#         -AssetFilter { $_ -like '*/VPinMAME-sc-*-win-x64.zip' }
+# }
 
 ### dmd-extensions
 
-$result = Get-GithubUpdate -Path (Join-Path -Path $vpinmame_path -ChildPath 'dmdext.exe') -Repo 'freezy/dmd-extensions'
-if ($result) {
-    Show-UpdateResult `
-        -Label 'dmd-extensions' `
-        -Result $result -ExtractPath $vpinmame_path `
-        -AssetFilter { $_ -like '*/dmdext-v*-x64.zip' }
-}
+# $result = Get-GithubUpdate -Path (Join-Path -Path $vpinmame_path -ChildPath 'dmdext.exe') -Repo 'freezy/dmd-extensions'
+# if ($result) {
+#     Show-UpdateResult `
+#         -Label 'dmd-extensions' `
+#         -Result $result -ExtractPath $vpinmame_path `
+#         -AssetFilter { $_ -like '*/dmdext-v*-x64.zip' }
+# }
